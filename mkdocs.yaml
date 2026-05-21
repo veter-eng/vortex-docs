@@ -98,3 +98,4 @@ nav:
   - Vortex Server: vortex_server/index.md
   - Vortex Collector: vortex_collector/index.md
   - Vortex API: vortex_api/index.md
+  - Vortex MES: vortex_mes/index.md
