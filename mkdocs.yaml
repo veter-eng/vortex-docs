@@ -94,6 +94,13 @@ plugins:
 nav:
   - Home: index.md
   - Vortex Arquitetura: arquitetura/resumo.md
+  - Vortex Local:
+      - Arquitetura: local/arquitetura.md
+      - Instalação: local/instalacao.md
+  - Vortex SaaS:
+      - Arquitetura: saas/arquitetura.md
+      - Implantação na EC2: saas/implantacao-ec2.md
+      - Instalação na planta: saas/instalacao-planta.md
   - Vortex Comercial: vortex_comercial/index.md
   - Vortex Server: vortex_server/index.md
   - Vortex Collector: vortex_collector/index.md
