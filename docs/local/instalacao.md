@@ -1,4 +1,4 @@
-# Instalação local
+# Instalação do Vortex Historian Local
 
 Este guia instala a Plataforma Vortex completa em um servidor Windows do cliente, no perfil local (single-tenant).
 A arquitetura está descrita em [Arquitetura local](arquitetura.md).

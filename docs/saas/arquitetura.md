@@ -1,4 +1,4 @@
-# Arquitetura SaaS
+# Arquitetura do Vortex Historian SaaS
 
 No perfil SaaS, a Veter opera a Plataforma Vortex na nuvem e atende vários clientes na mesma instalação
 (multi-tenant). O cliente instala na planta só o que precisa para coletar e acessa a plataforma pela internet.

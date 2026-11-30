@@ -17,8 +17,8 @@ os separa é a configuração de implantação.
 
 Escolha a aba do perfil que você vai instalar:
 
-- **[Local](../local/arquitetura.md)**: o cliente hospeda tudo no próprio servidor, sem dependência de internet.
-- **[SaaS](../saas/arquitetura.md)**: o cliente instala só o coletor na planta e acessa a plataforma pela internet.
+- **[Vortex Historian Local](../local/arquitetura.md)**: o cliente hospeda tudo no próprio servidor, sem dependência de internet.
+- **[Vortex Historian SaaS](../saas/arquitetura.md)**: o cliente instala só o coletor na planta e acessa a plataforma pela internet.
 
 ## Componentes comuns aos dois perfis
 

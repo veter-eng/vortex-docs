@@ -1,4 +1,4 @@
-# Arquitetura local
+# Arquitetura do Vortex Historian Local
 
 No perfil local, toda a Plataforma Vortex roda em um servidor Windows dentro da planta do cliente. A instalação
 atende a um único cliente (single-tenant) e não depende de internet nem de recursos de nuvem.

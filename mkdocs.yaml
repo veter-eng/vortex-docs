@@ -94,10 +94,10 @@ plugins:
 nav:
   - Home: index.md
   - Vortex Arquitetura: arquitetura/resumo.md
-  - Vortex Local:
+  - Vortex Historian Local:
       - Arquitetura: local/arquitetura.md
       - Instalação: local/instalacao.md
-  - Vortex SaaS:
+  - Vortex Historian SaaS:
       - Arquitetura: saas/arquitetura.md
       - Implantação na EC2: saas/implantacao-ec2.md
       - Instalação na planta: saas/instalacao-planta.md

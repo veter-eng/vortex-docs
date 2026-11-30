@@ -1,6 +1,6 @@
-# Instalação na planta do cliente (SaaS)
+# Instalação na planta do cliente (Vortex Historian SaaS)
 
-Este guia coloca uma planta para enviar dados à Plataforma Vortex SaaS. Na planta ficam só o `VortexCollector.exe` e
+Este guia coloca uma planta para enviar dados ao Vortex Historian SaaS. Na planta ficam só o `VortexCollector.exe` e
 um RabbitMQ local com o plugin Shovel. A arquitetura está descrita em [Arquitetura SaaS](arquitetura.md).
 
 !!! info "Resumo"
