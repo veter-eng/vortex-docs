@@ -41,8 +41,8 @@ O servidor utiliza uma arquitetura baseada em filas de mensagens, onde:
 
 A instalação depende do perfil de implantação. Cada perfil tem sua própria aba nesta documentação:
 
-- **[Vortex Local](../local/instalacao.md)**: instalação completa no servidor Windows do cliente (single-tenant).
-- **[Vortex SaaS](../saas/implantacao-ec2.md)**: implantação da plataforma multi-tenant na EC2 e
+- **[Vortex Historian Local](../local/instalacao.md)**: instalação completa no servidor Windows do cliente (single-tenant).
+- **[Vortex Historian SaaS](../saas/implantacao-ec2.md)**: implantação da plataforma multi-tenant na EC2 e
   [instalação na planta do cliente](../saas/instalacao-planta.md).
 
 A visão comparativa dos dois perfis está em [Arquitetura](../arquitetura/resumo.md).

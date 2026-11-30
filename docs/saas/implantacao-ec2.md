@@ -1,6 +1,6 @@
-# Implantação da plataforma na EC2 (SaaS)
+# Implantação do Vortex Historian SaaS na EC2
 
-Este guia é para a equipe da Veter que opera a Plataforma Vortex SaaS. Ele cobre a criação da instância, a
+Este guia é para a equipe da Veter que opera o Vortex Historian SaaS. Ele cobre a criação da instância, a
 configuração e o deploy contínuo. A instalação na planta do cliente está em
 [Instalação na planta](instalacao-planta.md).
 

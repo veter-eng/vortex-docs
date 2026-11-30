@@ -112,8 +112,8 @@ A Plataforma Vortex é uma solução completa e robusta para **coleta, processam
 
 !!! tip "Escolha o perfil de implantação"
 
-    - **[Vortex Local](local/instalacao.md)**: toda a plataforma no servidor do cliente, single-tenant e sem dependência de nuvem.
-    - **[Vortex SaaS](saas/arquitetura.md)**: plataforma multi-tenant operada pela Veter na AWS; na planta fica só o coletor.
+    - **[Vortex Historian Local](local/instalacao.md)**: toda a plataforma no servidor do cliente, single-tenant e sem dependência de nuvem.
+    - **[Vortex Historian SaaS](saas/arquitetura.md)**: plataforma multi-tenant operada pela Veter na AWS; na planta fica só o coletor.
 
     A comparação entre os dois está em [Arquitetura](arquitetura/resumo.md).
 
