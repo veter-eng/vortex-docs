@@ -1,0 +1,1584 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Essa documentação foi criada com o intuito de ajudar os clientes que utilizam a Plataforma Vortex.">
+      
+      
+        <meta name="author" content="Henrique Morais">
+      
+      
+      
+        <link rel="prev" href="../arquitetura/">
+      
+      
+        <link rel="next" href="../instalacao-planta/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/vortex.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Implantação na EC2 - Plataforma Vortex</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="yellow">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#implantacao-do-vortex-historian-saas-na-ec2" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href="../.." title="Plataforma Vortex" class="md-header__button md-logo" aria-label="Plataforma Vortex" data-md-component="logo">
+      
+  <img src="../../assets/vortex.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Plataforma Vortex
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Implantação na EC2
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="yellow"  aria-label="Modo Noturno"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Modo Noturno" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7M9 21a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1H9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="magenta" data-md-color-accent="magenta"  aria-label="Modo Claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Modo Claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7M9 21v-1h6v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1m3-17a5 5 0 0 0-5 5c0 2.05 1.23 3.81 3 4.58V16h4v-2.42c1.77-.77 3-2.53 3-4.58a5 5 0 0 0-5-5"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Compartilhar" aria-label="Compartilhar" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/veter-eng/vortex_docs" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    vortex_docs
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Abas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../arquitetura/resumo/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Vortex Arquitetura
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../local/arquitetura/" class="md-tabs__link">
+          
+  
+  
+  Vortex Historian Local
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../arquitetura/" class="md-tabs__link">
+          
+  
+  
+  Vortex Historian SaaS
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../vortex_comercial/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Vortex Comercial
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../vortex_server/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Vortex Server
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../vortex_collector/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Vortex Collector
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../vortex_api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Vortex API
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../vortex_mes/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Vortex MES
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Plataforma Vortex" class="md-nav__button md-logo" aria-label="Plataforma Vortex" data-md-component="logo">
+      
+  <img src="../../assets/vortex.png" alt="logo">
+
+    </a>
+    Plataforma Vortex
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/veter-eng/vortex_docs" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    vortex_docs
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arquitetura/resumo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vortex Arquitetura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vortex Historian Local
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Vortex Historian Local
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../local/arquitetura/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arquitetura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../local/instalacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instalação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vortex Historian SaaS
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Vortex Historian SaaS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../arquitetura/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arquitetura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Implantação na EC2
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Implantação na EC2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-visao-do-deploy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Visão do deploy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-instancia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Instância
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-configuracao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Configuração
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Configuração">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#secrets-do-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Secrets do workflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#obrigatorias-da-aplicacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Obrigatórias da aplicação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#principais-variables-do-perfil-saas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Principais variables do perfil SaaS
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-security-group" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Security Group
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-certificado-do-broker-porta-5671" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Certificado do broker (porta 5671)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-licenca" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Licença
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-onboarding-de-um-cliente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Onboarding de um cliente
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-verificacao-e-operacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Verificação e operação
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../instalacao-planta/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instalação na planta
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vortex_comercial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vortex Comercial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vortex_server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vortex Server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vortex_collector/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vortex Collector
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vortex_api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vortex API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vortex_mes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vortex MES
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-visao-do-deploy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Visão do deploy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-instancia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Instância
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-configuracao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Configuração
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Configuração">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#secrets-do-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Secrets do workflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#obrigatorias-da-aplicacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Obrigatórias da aplicação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#principais-variables-do-perfil-saas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Principais variables do perfil SaaS
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-security-group" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Security Group
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-certificado-do-broker-porta-5671" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Certificado do broker (porta 5671)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-licenca" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Licença
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-onboarding-de-um-cliente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Onboarding de um cliente
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-verificacao-e-operacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Verificação e operação
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="implantacao-do-vortex-historian-saas-na-ec2">Implantação do Vortex Historian SaaS na EC2</h1>
+<p>Este guia é para a equipe da Veter que opera o Vortex Historian SaaS. Ele cobre a criação da instância, a
+configuração e o deploy contínuo. A instalação na planta do cliente está em
+<a href="../instalacao-planta/">Instalação na planta</a>.</p>
+<p>O procedimento completo e sempre atualizado fica no <code>DEPLOY.md</code> do repositório <code>vortex_server</code>. Esta página resume o
+caminho e as decisões.</p>
+<h2 id="1-visao-do-deploy">1. Visão do deploy</h2>
+<pre class="mermaid"><code>flowchart LR
+    DEV["Merge na main&lt;br/&gt;vortex_server ou vortex_server_api"] --&gt; GHA["GitHub Actions&lt;br/&gt;deploy.yml"]
+    GHA --&gt;|"SSH"| EC2["EC2&lt;br/&gt;/opt/vortex"]
+    EC2 --&gt; PULL["git fetch + reset&lt;br/&gt;dos 3 repositórios"]
+    PULL --&gt; UP["docker compose&lt;br/&gt;-f docker-compose.yml&lt;br/&gt;-f docker-compose.saas.yml&lt;br/&gt;up -d --build"]
+    TF["Terraform&lt;br/&gt;infra/"] --&gt; AWS["S3, Athena, IAM"]</code></pre>
+<ul>
+<li>Um push na <code>main</code> do <code>vortex_server</code> dispara o deploy. Um push na <code>main</code> do <code>vortex_server_api</code> também dispara o
+  mesmo workflow. Um commit com <code>[skip ci]</code> na mensagem não dispara nada.</li>
+<li>O <code>vortex_io</code> ainda não dispara o deploy: uma mudança só nele espera o próximo deploy ou um disparo manual.</li>
+<li>O build das imagens acontece na própria instância; não há registry.</li>
+<li><code>concurrency</code> impede dois deploys simultâneos; o segundo espera e implanta a <code>main</code> mais recente.</li>
+<li>Ao final, o workflow espera a interface web ficar saudável e falha se ela não subir em 120 s.</li>
+</ul>
+<h2 id="2-instancia">2. Instância</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Região</td>
+<td>us-east-2 (Ohio)</td>
+</tr>
+<tr>
+<td>AMI</td>
+<td>Ubuntu Server 24.04 LTS (x86_64), usuário <code>ubuntu</code></td>
+</tr>
+<tr>
+<td>Tipo</td>
+<td>Mínimo <code>t3.large</code> (2 vCPU / 8 GB) para a stack completa; confortável <code>t3.xlarge</code> ou <code>m5.xlarge</code></td>
+</tr>
+<tr>
+<td>Disco</td>
+<td>50 GB gp3 ou mais</td>
+</tr>
+<tr>
+<td>IP</td>
+<td>Elastic IP, para que o endereço do broker, do OPC UA e da API não mude a cada parada</td>
+</tr>
+<tr>
+<td>Role</td>
+<td>Instance profile com acesso ao bucket do histórico e ao Athena, criado pelo Terraform</td>
+</tr>
+</tbody>
+</table>
+<p>Bootstrap, uma vez:</p>
+<div class="language-bash highlight"><span class="filename">Bash</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1"></a><a href="#__codelineno-0-1"><span class="linenos" data-linenos="1 "></span></a>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://get.docker.com<span class="w"> </span><span class="p">|</span><span class="w"> </span>sh
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2"></a><a href="#__codelineno-0-2"><span class="linenos" data-linenos="2 "></span></a>sudo<span class="w"> </span>usermod<span class="w"> </span>-aG<span class="w"> </span>docker<span class="w"> </span><span class="nv">$USER</span><span class="w">   </span><span class="c1"># reabra a sessão SSH</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3"></a><a href="#__codelineno-0-3"><span class="linenos" data-linenos="3 "></span></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4"></a><a href="#__codelineno-0-4"><span class="linenos" data-linenos="4 "></span></a>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/opt/vortex<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>chown<span class="w"> </span><span class="nv">$USER</span>:<span class="nv">$USER</span><span class="w"> </span>/opt/vortex
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5"></a><a href="#__codelineno-0-5"><span class="linenos" data-linenos="5 "></span></a><span class="nb">cd</span><span class="w"> </span>/opt/vortex
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6"></a><a href="#__codelineno-0-6"><span class="linenos" data-linenos="6 "></span></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/veter-eng/vortex_server.git
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7"></a><a href="#__codelineno-0-7"><span class="linenos" data-linenos="7 "></span></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/veter-eng/vortex_server_api.git
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8"></a><a href="#__codelineno-0-8"><span class="linenos" data-linenos="8 "></span></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/veter-eng/vortex_io.git
+</span></code></pre></div>
+<p>O RabbitMQ roda no host, fora do Docker:</p>
+<div class="language-bash highlight"><span class="filename">Bash</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1"></a><a href="#__codelineno-1-1"><span class="linenos" data-linenos="1 "></span></a>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>rabbitmq-server
+</span></code></pre></div>
+<p>O deploy cria ou atualiza o usuário de <code>RABBITMQ_USERNAME</code> a cada execução e aplica o listener TLS 5671.</p>
+<h2 id="3-configuracao">3. Configuração</h2>
+<p>Não existe arquivo <code>.env</code> na instância. Cada <code>${NOME}</code> usado nos arquivos compose é um <strong>secret</strong> (valor sensível)
+ou uma <strong>variable</strong> do repositório <code>vortex_server</code> no GitHub, com o mesmo nome. Se existirem os dois, o secret vence.
+No deploy, o runner envia à EC2 só os nomes que o compose usa e os exporta na sessão SSH antes do <code>docker compose up</code>.</p>
+<p>Se existir um <code>.env</code> em <code>vortex_server/</code> na instância, o deploy para com erro em vez de apagá-lo.</p>
+<h3 id="secrets-do-workflow">Secrets do workflow</h3>
+<table>
+<thead>
+<tr>
+<th>Secret</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EC2_HOST</code>, <code>EC2_USER</code>, <code>EC2_SSH_KEY</code>, <code>EC2_PORT</code></td>
+<td>Acesso SSH à instância</td>
+</tr>
+<tr>
+<td><code>REPO_PAT</code></td>
+<td>Token com acesso de leitura aos repositórios privados</td>
+</tr>
+<tr>
+<td><code>LICENSE_JSON</code>, <code>LICENSE_MACHINE_ID</code></td>
+<td>Arquivos da licença em base64</td>
+</tr>
+<tr>
+<td><code>RABBITMQ_TLS_CA_PEM</code>, <code>RABBITMQ_TLS_CERT_PEM</code>, <code>RABBITMQ_TLS_KEY_PEM</code></td>
+<td>CA, certificado e chave do listener AMQPS 5671</td>
+</tr>
+</tbody>
+</table>
+<h3 id="obrigatorias-da-aplicacao">Obrigatórias da aplicação</h3>
+<p><code>POSTGRES_PASSWORD</code>, <code>INFLUXDB_PASSWORD</code>, <code>INFLUXDB_TOKEN</code>, <code>GRAFANA_ADMIN_PASSWORD</code>, <code>ENCRYPTION_KEY</code>, <code>JWT_KEY</code>,
+<code>RABBITMQ_USERNAME</code>, <code>RABBITMQ_PASSWORD</code> e, no perfil SaaS, <code>POSTGRES_APP_USERNAME</code> e <code>POSTGRES_APP_PASSWORD</code> (papel
+do banco sujeito à RLS).</p>
+<h3 id="principais-variables-do-perfil-saas">Principais variables do perfil SaaS</h3>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HTTP_PORT</code></td>
+<td>Porta da interface web no host (8080 na EC2)</td>
+</tr>
+<tr>
+<td><code>OPC_UA_ADVERTISED_HOST</code></td>
+<td>IP ou DNS público que o OPC UA anuncia</td>
+</tr>
+<tr>
+<td><code>INGEST_BROKER_PUBLIC_HOST</code></td>
+<td>Host do broker exibido no cartão Credencial do Collector</td>
+</tr>
+<tr>
+<td><code>INGEST_BROKER_TLS_SERVER_NAME</code></td>
+<td>Nome que o Shovel confere no certificado (padrão: <code>INGEST_BROKER_PUBLIC_HOST</code>)</td>
+</tr>
+<tr>
+<td><code>TIMESERIES_PER_TENANT_ISOLATION</code></td>
+<td><code>true</code>: org e bucket do InfluxDB por tenant e login de leitura no convite</td>
+</tr>
+<tr>
+<td><code>DATABASE_TYPE</code></td>
+<td><code>InfluxDB</code> ou <code>S3</code></td>
+</tr>
+<tr>
+<td><code>S3_HISTORY_BUCKET</code>, <code>S3_HISTORY_TABLE_FORMAT</code>, <code>S3_HISTORY_ATHENA_WORKGROUP</code>, <code>S3_HISTORY_COMMIT_MINUTES</code></td>
+<td>Histórico no S3 (Iceberg ou Parquet)</td>
+</tr>
+<tr>
+<td><code>HISTORY_ENABLED</code>, <code>HISTORY_TENANT_WORKGROUP</code>, <code>HISTORY_TENANT_READ_ROLE_ARN</code>, <code>HISTORY_TENANT_RESULTS_LOCATION</code></td>
+<td>API de histórico pelo Athena, por tenant</td>
+</tr>
+</tbody>
+</table>
+<p>Os valores dos recursos AWS (bucket, workgroups, role) são as saídas do Terraform em <code>infra/</code>.</p>
+<p><strong>Mudar um valor:</strong> altere o secret ou a variable e rode o workflow (<em>Actions &gt; Deploy to EC2 &gt; Run workflow</em>). Não
+rode <code>docker compose up</code> à mão na instância: a sessão SSH comum não tem as variáveis e o compose recriaria os
+containers com os padrões. <code>docker compose restart</code> e reboot são seguros, porque cada container guarda o ambiente com
+que foi criado.</p>
+<h2 id="4-security-group">4. Security Group</h2>
+<table>
+<thead>
+<tr>
+<th>Porta</th>
+<th>Serviço</th>
+<th>Regra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>22</td>
+<td>SSH</td>
+<td>Só IPs da equipe</td>
+</tr>
+<tr>
+<td>5671</td>
+<td>RabbitMQ AMQPS (Shovel das plantas)</td>
+<td>IPs públicos de saída das plantas, um por regra; regra manual</td>
+</tr>
+<tr>
+<td>4840</td>
+<td>OPC UA</td>
+<td>Só IPs dos clientes OPC UA. O OPC UA está sem criptografia (<code>SecurityPolicy=None</code>)</td>
+</tr>
+<tr>
+<td>8080</td>
+<td>Interface web</td>
+<td>Só HTTP; o TLS da interface ainda não está pronto</td>
+</tr>
+<tr>
+<td>5000</td>
+<td>API</td>
+<td>Idem</td>
+</tr>
+<tr>
+<td>3002</td>
+<td>Grafana</td>
+<td>Idem</td>
+</tr>
+<tr>
+<td>5672 / 15672</td>
+<td>RabbitMQ sem TLS / painel</td>
+<td>Fechadas para a internet</td>
+</tr>
+<tr>
+<td>8082 / 8083</td>
+<td>Airflow / Spark</td>
+<td>Fechadas; acesso por túnel SSH</td>
+</tr>
+</tbody>
+</table>
+<p>Ao liberar uma planta nova, acrescente o IP público de saída dela na regra da 5671. Se o IP da planta mudar, o Shovel
+para (sem perda: a fila da planta acumula) até a regra ser atualizada.</p>
+<h2 id="5-certificado-do-broker-porta-5671">5. Certificado do broker (porta 5671)</h2>
+<p>O deploy aplica o listener TLS com <code>scripts/deploy/rabbitmq_tls.sh</code> a partir dos três secrets <code>RABBITMQ_TLS_*</code>.</p>
+<ul>
+<li>Sem os três secrets, o passo não altera nada. Com só parte deles, chave que não é do certificado ou certificado não
+  assinado pela CA, o deploy falha antes de escrever.</li>
+<li>O <code>/etc/rabbitmq/rabbitmq.conf</code> passa a ser gerido pelo deploy; edições manuais são sobrescritas.</li>
+<li>O RabbitMQ só reinicia quando a configuração ou um certificado muda (cerca de 10 s sem ingestão; Shovels e
+  consumidores reconectam sozinhos).</li>
+<li>O deploy avisa quando o certificado vence em menos de 30 dias.</li>
+<li>A chave da CA nunca vai para o GitHub nem para a EC2.</li>
+</ul>
+<p>Se o IP público da EC2 mudar, o certificado (emitido para o IP) precisa ser reemitido. O procedimento com <code>openssl</code>
+está no <code>DEPLOY.md</code>, seção 4.</p>
+<h2 id="6-licenca">6. Licença</h2>
+<p>A aplicação não inicia sem licença válida. O workflow grava <code>license/license.json</code> e <code>license/machine-id</code> a partir dos
+secrets. O compose monta o <code>machine-id</code> fixo em <code>/etc/machine-id</code>, então a licença não depende da instância e não
+precisa ser reemitida ao recriar a EC2.</p>
+<h2 id="7-onboarding-de-um-cliente">7. Onboarding de um cliente</h2>
+<ol>
+<li>Criar a organização e o primeiro administrador na interface, com um usuário Owner.</li>
+<li>O administrador da organização cadastra coletores, gateways, equipamentos e tags e gera a credencial do Collector.</li>
+<li>Liberar o IP de saída da planta na regra da porta 5671.</li>
+<li>Entregar ao cliente o endereço da API, o <code>ca.crt</code> do broker e o <code>VortexCollector.exe</code>.</li>
+<li>Seguir a <a href="../instalacao-planta/">Instalação na planta</a>.</li>
+</ol>
+<h2 id="8-verificacao-e-operacao">8. Verificação e operação</h2>
+<div class="language-bash highlight"><span class="filename">Bash</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1"></a><a href="#__codelineno-2-1"><span class="linenos" data-linenos="1 "></span></a>docker<span class="w"> </span>compose<span class="w"> </span>ps<span class="w">                    </span><span class="c1"># COMPOSE_FILE já aponta para os dois arquivos do perfil SaaS</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2"></a><a href="#__codelineno-2-2"><span class="linenos" data-linenos="2 "></span></a>docker<span class="w"> </span>compose<span class="w"> </span>logs<span class="w"> </span>-f<span class="w"> </span>vortex_server
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Verificação</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>docker compose ps</code></td>
+<td>Serviços <code>running</code>/<code>healthy</code>, sem reinício em loop</td>
+</tr>
+<tr>
+<td>Log do <code>vortex_server</code></td>
+<td><code>Licença válida carregada</code>, sem <code>ERRO CRÍTICO</code></td>
+</tr>
+<tr>
+<td>Painel do RabbitMQ (por túnel SSH)</td>
+<td>Vhost de cada tenant com a fila de cada coletor consumida</td>
+</tr>
+<tr>
+<td>Interface web</td>
+<td>Login e dados de cada organização visíveis só para ela</td>
+</tr>
+</tbody>
+</table>
+<p>Persistência: volumes Docker (<code>postgres_data</code>, <code>influxdb_data</code>, <code>grafana_data</code>, <code>historico_spool</code>,
+<code>api_dataprotection_keys</code> e os do Vortex IO) sobre o EBS. Configure snapshots do EBS. O volume
+<code>api_dataprotection_keys</code> guarda as chaves que protegem as senhas do Collector: sem ele, recriar o container torna
+essas senhas ilegíveis.</p>
+<p>Rollback: reverter o merge na <code>main</code> dispara um novo deploy com a versão anterior.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar para o topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; Veter
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.top", "content.code.annotate", "search.highlight", "search.share", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="/javascripts/mathjax.js"></script>
+      
+        <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
