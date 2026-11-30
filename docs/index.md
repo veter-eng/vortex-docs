@@ -110,11 +110,12 @@ A Plataforma Vortex é uma solução completa e robusta para **coleta, processam
 
 ## 🚀 Início Rápido
 
-!!! tip "Sequência Recomendada de Instalação"
+!!! tip "Escolha o perfil de implantação"
 
-    1. **[Vortex Server](vortex_server/index.md)** - Configure primeiro o servidor principal
-    2. **[Vortex API](vortex_api/index.md)** - Configure a API para gerenciamento
-    3. **[Vortex Collector](vortex_collector/index.md)** - Deploy os coletores nos equipamentos
+    - **[Vortex Local](local/instalacao.md)**: toda a plataforma no servidor do cliente, single-tenant e sem dependência de nuvem.
+    - **[Vortex SaaS](saas/arquitetura.md)**: plataforma multi-tenant operada pela Veter na AWS; na planta fica só o coletor.
+
+    A comparação entre os dois está em [Arquitetura](arquitetura/resumo.md).
 
 ## 📞 Suporte
 
